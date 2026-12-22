@@ -46,7 +46,7 @@ internal class MoccaCalculatorWidget : GlanceWearWidget() {
         RemoteMaterialTheme(
           colorScheme = MoccaCalculatorWidgetTheme.colorScheme,
           content = {
-            MoccaCalculatorWidgetContent(isSmallScreen = isSmallScreen)
+            MoccaCalculatorWidgetContent(context = context, isSmallScreen = isSmallScreen)
           },
         )
       },
