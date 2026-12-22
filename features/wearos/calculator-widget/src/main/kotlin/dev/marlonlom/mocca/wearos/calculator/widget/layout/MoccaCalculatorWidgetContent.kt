@@ -4,6 +4,7 @@
  */
 package dev.marlonlom.mocca.wearos.calculator.widget.layout
 
+import android.content.Context
 import androidx.compose.remote.creation.compose.layout.RemoteAlignment
 import androidx.compose.remote.creation.compose.layout.RemoteArrangement
 import androidx.compose.remote.creation.compose.layout.RemoteColumn
@@ -32,20 +33,27 @@ import dev.marlonlom.mocca.wearos.calculator.widget.component.ShowFeesRemoteButt
  */
 @RemoteComposable
 @Composable
-internal fun MoccaCalculatorWidgetContent(modifier: RemoteModifier = RemoteModifier, isSmallScreen: Boolean = false) =
-  RemoteColumn(
-    modifier = modifier
-      .fillMaxSize()
-      .padding(if (isSmallScreen) 2.rdp else 4.rdp),
-    horizontalAlignment = RemoteAlignment.CenterHorizontally,
-    verticalArrangement = RemoteArrangement.Center,
+internal fun MoccaCalculatorWidgetContent(
+  context: Context,
+  modifier: RemoteModifier = RemoteModifier,
+  isSmallScreen: Boolean = false,
+) = RemoteColumn(
+  modifier = modifier
+    .fillMaxSize()
+    .padding(if (isSmallScreen) 2.rdp else 4.rdp),
+  horizontalAlignment = RemoteAlignment.CenterHorizontally,
+  verticalArrangement = RemoteArrangement.Center,
+) {
+  RemoteRow(
+    modifier = RemoteModifier.fillMaxWidth(),
+    horizontalArrangement = RemoteArrangement.SpaceBetween,
   ) {
-    RemoteRow(
-      modifier = RemoteModifier.fillMaxWidth(),
-      horizontalArrangement = RemoteArrangement.SpaceBetween,
-    ) {
-      DoCalculationRemoteButton(isSmallScreen = isSmallScreen, modifier = RemoteModifier.weight(1f.rf))
-      RemoteSpacer(modifier = RemoteModifier.width(8.rdp))
-      ShowFeesRemoteButton()
-    }
+    DoCalculationRemoteButton(
+      context = context,
+      isSmallScreen = isSmallScreen,
+      modifier = RemoteModifier.weight(1f.rf),
+    )
+    RemoteSpacer(modifier = RemoteModifier.width(8.rdp))
+    ShowFeesRemoteButton(context = context)
   }
+}

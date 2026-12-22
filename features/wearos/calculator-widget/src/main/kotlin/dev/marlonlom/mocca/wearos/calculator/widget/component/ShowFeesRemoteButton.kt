@@ -4,24 +4,24 @@
  */
 package dev.marlonlom.mocca.wearos.calculator.widget.component
 
+import android.content.Context
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.TableChart
 import androidx.compose.remote.creation.compose.action.rememberPendingIntentAction
+import androidx.compose.remote.creation.compose.capture.toRemoteImageVector
 import androidx.compose.remote.creation.compose.layout.RemoteComposable
-import androidx.compose.remote.creation.compose.layout.RemoteImage
 import androidx.compose.remote.creation.compose.modifier.RemoteModifier
-import androidx.compose.remote.creation.compose.state.rb
+import androidx.compose.remote.creation.compose.modifier.size
+import androidx.compose.remote.creation.compose.state.rc
 import androidx.compose.remote.creation.compose.state.rs
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
+import androidx.wear.compose.remote.material3.RemoteIcon
 import androidx.wear.compose.remote.material3.RemoteIconButton
 import androidx.wear.compose.remote.material3.RemoteIconButtonDefaults
 import androidx.wear.compose.remote.material3.RemoteMaterialTheme
 import dev.marlonlom.mocca.wearos.calculator.widget.R
 import dev.marlonlom.mocca.wearos.calculator.widget.util.WidgetActivityAction.SHOW_FEES
 import dev.marlonlom.mocca.wearos.calculator.widget.util.createActionWatchActivityPendingIntent
-import dev.marlonlom.mocca.wearos.calculator.widget.util.rememberVectorBitmap
 
 /**
  * A remote composable button that triggers the action to show the fees table
@@ -33,11 +33,11 @@ import dev.marlonlom.mocca.wearos.calculator.widget.util.rememberVectorBitmap
  */
 @RemoteComposable
 @Composable
-internal fun ShowFeesRemoteButton(modifier: RemoteModifier = RemoteModifier) = RemoteIconButton(
+internal fun ShowFeesRemoteButton(context: Context, modifier: RemoteModifier = RemoteModifier) = RemoteIconButton(
   modifier = modifier,
-  onClick = rememberPendingIntentAction { context ->
+  onClick = rememberPendingIntentAction { ctx ->
     createActionWatchActivityPendingIntent(
-      context = context,
+      context = ctx,
       widgetAction = SHOW_FEES,
     )
   },
@@ -46,13 +46,11 @@ internal fun ShowFeesRemoteButton(modifier: RemoteModifier = RemoteModifier) = R
     contentColor = RemoteMaterialTheme.colorScheme.onSurface,
   ),
   content = {
-    RemoteImage(
-      bitmap = rememberVectorBitmap(
-        imageVector = Icons.Rounded.TableChart,
-        size = 16.dp,
-        tint = androidx.compose.ui.graphics.Color(0xFFDADCE0),
-      ).rb,
-      contentDescription = stringResource(R.string.text_show_fees_table_widget).rs,
+    RemoteIcon(
+      imageVector = Icons.Rounded.TableChart.toRemoteImageVector(),
+      contentDescription = context.getString(R.string.text_show_fees_table_widget).rs,
+      tint = androidx.compose.ui.graphics.Color(0xFFDADCE0).rc,
+      modifier = RemoteModifier.size(RemoteIconButtonDefaults.DefaultIconSize),
     )
   },
 )

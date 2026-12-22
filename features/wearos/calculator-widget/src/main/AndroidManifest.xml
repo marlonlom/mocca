@@ -24,10 +24,6 @@
       <meta-data
         android:name="androidx.glance.wear.widget.provider"
         android:resource="@xml/calculator_widget_info" />
-
-      <meta-data
-        android:name="androidx.wear.tiles.PREVIEW"
-        android:resource="@drawable/calculator_widget_fullscreen" />
     </service>
   </application>
 </manifest>
