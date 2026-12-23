@@ -4,7 +4,6 @@
  */
 package dev.marlonlom.mocca.wearos.calculator.output.slot
 
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
@@ -21,9 +20,7 @@ internal class FailureCalculatorOutputUiTest {
     val alertMessageText = "Internal error"
     with(rule) {
       setContent {
-        val scrollState = rememberScrollState()
         FailureCalculatorOutput(
-          scrollState = scrollState,
           alertMessageText = alertMessageText,
           onBackNavigationAction = {},
         )
@@ -38,9 +35,7 @@ internal class FailureCalculatorOutputUiTest {
     val alertMessageText = "You cannot send negative amounts."
     with(rule) {
       setContent {
-        val scrollState = rememberScrollState()
         FailureCalculatorOutput(
-          scrollState = scrollState,
           alertMessageText = alertMessageText,
           onBackNavigationAction = {},
         )
@@ -55,9 +50,7 @@ internal class FailureCalculatorOutputUiTest {
     val alertMessageText = "You cannot send less than $5,000."
     with(rule) {
       setContent {
-        val scrollState = rememberScrollState()
         FailureCalculatorOutput(
-          scrollState = scrollState,
           alertMessageText = alertMessageText,
           onBackNavigationAction = {},
         )
@@ -72,9 +65,7 @@ internal class FailureCalculatorOutputUiTest {
     val alertMessageText = "You cannot send more than $3,000,000."
     with(rule) {
       setContent {
-        val scrollState = rememberScrollState()
         FailureCalculatorOutput(
-          scrollState = scrollState,
           alertMessageText = alertMessageText,
           onBackNavigationAction = {},
         )

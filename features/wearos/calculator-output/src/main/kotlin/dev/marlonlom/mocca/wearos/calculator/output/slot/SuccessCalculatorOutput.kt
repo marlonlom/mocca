@@ -4,7 +4,6 @@
  */
 package dev.marlonlom.mocca.wearos.calculator.output.slot
 
-import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -12,7 +11,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -26,8 +24,8 @@ import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.Text
 import dev.marlonlom.mocca.calculator.model.CalculationResult
-import dev.marlonlom.mocca.wearos.calculator.output.BackNavigationButton
 import dev.marlonlom.mocca.wearos.calculator.output.R
+import dev.marlonlom.mocca.wearos.calculator.output.component.BackNavigationButton
 import kotlin.math.roundToLong
 
 /**
@@ -39,52 +37,45 @@ import kotlin.math.roundToLong
  * @param onBackNavigationAction Action for back navigation.
  */
 @Composable
-internal fun SuccessCalculatorOutput(
-  scrollState: ScrollState,
-  calculationResult: CalculationResult,
-  onBackNavigationAction: () -> Unit,
+internal fun SuccessCalculatorOutput(calculationResult: CalculationResult, onBackNavigationAction: () -> Unit) = Column(
+  modifier = Modifier
+    .padding(top = 30.dp, bottom = 10.dp)
+    .testTag("SuccessCalculatorOutputColumn"),
+  verticalArrangement = Arrangement.spacedBy(5.dp),
+  horizontalAlignment = Alignment.CenterHorizontally,
 ) {
-  Column(
-    modifier = Modifier
-      .padding(top = 30.dp, bottom = 10.dp)
-      .verticalScroll(scrollState)
-      .testTag("SuccessCalculatorOutputColumn"),
-    verticalArrangement = Arrangement.spacedBy(5.dp),
-    horizontalAlignment = Alignment.CenterHorizontally,
+  Row(
+    modifier = Modifier.fillMaxWidth(),
+    horizontalArrangement = Arrangement.Center,
+    verticalAlignment = Alignment.CenterVertically,
   ) {
-    Row(
-      modifier = Modifier.fillMaxWidth(),
-      horizontalArrangement = Arrangement.Center,
-      verticalAlignment = Alignment.CenterVertically,
-    ) {
-      Icon(
-        painter = painterResource(R.drawable.ic_rounded_check_circle),
-        tint = MaterialTheme.colorScheme.tertiary,
-        contentDescription = null,
-      )
-    }
-
-    Spacer(modifier = Modifier.height(10.dp))
-
-    SuccessCalculationTexts(
-      titleRes = R.string.text_result_label_fee,
-      calculationResultValue = calculationResult.fixedFee.plus(calculationResult.variableFee),
-    )
-
-    Spacer(modifier = Modifier.height(4.dp))
-
-    SuccessCalculationTexts(
-      titleRes = R.string.text_result_label_total,
-      calculationResultValue = calculationResult.total,
-    )
-
-    Spacer(modifier = Modifier.height(10.dp))
-
-    BackNavigationButton(
-      isFailure = false,
-      onBackNavigationAction = onBackNavigationAction,
+    Icon(
+      painter = painterResource(R.drawable.ic_rounded_check_circle),
+      tint = MaterialTheme.colorScheme.tertiary,
+      contentDescription = null,
     )
   }
+
+  Spacer(modifier = Modifier.height(10.dp))
+
+  SuccessCalculationTexts(
+    titleRes = R.string.text_result_label_fee,
+    calculationResultValue = calculationResult.fixedFee.plus(calculationResult.variableFee),
+  )
+
+  Spacer(modifier = Modifier.height(4.dp))
+
+  SuccessCalculationTexts(
+    titleRes = R.string.text_result_label_total,
+    calculationResultValue = calculationResult.total,
+  )
+
+  Spacer(modifier = Modifier.height(10.dp))
+
+  BackNavigationButton(
+    isFailure = false,
+    onBackNavigationAction = onBackNavigationAction,
+  )
 }
 
 /**

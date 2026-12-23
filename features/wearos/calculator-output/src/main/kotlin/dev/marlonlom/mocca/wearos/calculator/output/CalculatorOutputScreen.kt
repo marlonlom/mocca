@@ -5,23 +5,19 @@
 package dev.marlonlom.mocca.wearos.calculator.output
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
-import androidx.wear.compose.material3.ButtonDefaults
-import androidx.wear.compose.material3.CompactButton
-import androidx.wear.compose.material3.Icon
+import androidx.wear.compose.foundation.lazy.ScalingLazyColumn
+import androidx.wear.compose.foundation.lazy.ScalingLazyListState
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.ScreenScaffold
 import dev.marlonlom.mocca.calculator.Calculator
@@ -40,7 +36,7 @@ import dev.marlonlom.mocca.wearos.calculator.output.slot.SuccessCalculatorOutput
  * @param onBackNavigationAction Action for back navigation.
  */
 @Composable
-fun CalculatorOutputScreen(amountText: String, onBackNavigationAction: () -> Unit) {
+fun CalculatorOutputScreen(amountText: String, onBackNavigationAction: () -> Unit, listState: ScalingLazyListState) {
   BackHandler {
     onBackNavigationAction()
   }
@@ -53,15 +49,19 @@ fun CalculatorOutputScreen(amountText: String, onBackNavigationAction: () -> Uni
     Calculator.calculate(RequestedQuantity(amountText.toDouble()))
   }
 
-  val scrollState = rememberScrollState()
+  LaunchedEffect(Unit) {
+    listState.scrollToItem(0)
+  }
 
-  ScreenScaffold(scrollState = scrollState) { contentPadding ->
-    Box(
+  ScreenScaffold(scrollState = listState) {
+    ScalingLazyColumn(
       modifier = Modifier
         .fillMaxSize()
-        .padding(contentPadding)
-        .padding(horizontal = 20.dp),
-      contentAlignment = Alignment.Center,
+        .background(MaterialTheme.colorScheme.background),
+      state = listState,
+      contentPadding = PaddingValues(horizontal = 10.dp, vertical = 20.dp),
+      horizontalAlignment = Alignment.CenterHorizontally,
+      verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
       when (calculationResultState) {
         is OrderResponse.Failure -> {
@@ -71,59 +71,32 @@ fun CalculatorOutputScreen(amountText: String, onBackNavigationAction: () -> Uni
             is CalculationException.NegativeQuantity -> errorTextNegative
           }
 
-          FailureCalculatorOutput(
-            scrollState = scrollState,
-            alertMessageText = alertMessageText,
-            onBackNavigationAction = onBackNavigationAction,
-          )
+          item {
+            FailureCalculatorOutput(
+              alertMessageText = alertMessageText,
+              onBackNavigationAction = onBackNavigationAction,
+            )
+          }
         }
 
-        is OrderResponse.Success -> SuccessCalculatorOutput(
-          scrollState = scrollState,
-          calculationResult = calculationResultState.item,
-          onBackNavigationAction = onBackNavigationAction,
-        )
+        is OrderResponse.Success -> {
+          item {
+            SuccessCalculatorOutput(
+              calculationResult = calculationResultState.item,
+              onBackNavigationAction = onBackNavigationAction,
+            )
+          }
+        }
 
-        else -> FailureCalculatorOutput(
-          scrollState = scrollState,
-          alertMessageText = errorTextInternal,
-          onBackNavigationAction = onBackNavigationAction,
-        )
+        else -> {
+          item {
+            FailureCalculatorOutput(
+              alertMessageText = errorTextInternal,
+              onBackNavigationAction = onBackNavigationAction,
+            )
+          }
+        }
       }
     }
-  }
-}
-
-/**
- * Shared Back navigation button composable ui for success and failure output.
- *
- * @author marlonlom
- *
- * @param isFailure True/False if the output result is failure.
- * @param onBackNavigationAction Action for back navigation.
- */
-@Composable
-internal fun BackNavigationButton(isFailure: Boolean, onBackNavigationAction: () -> Unit) {
-  val buttonColors = ButtonDefaults.buttonColors(
-    containerColor = if (isFailure) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.tertiary,
-    contentColor = if (isFailure) MaterialTheme.colorScheme.onError else MaterialTheme.colorScheme.onTertiary,
-  )
-  val btnTestTag = stringResource(
-    if (isFailure) R.string.text_back_button_failure else R.string.text_back_button_success,
-  )
-  CompactButton(
-    modifier = Modifier.testTag(btnTestTag),
-    colors = buttonColors,
-    onClick = {
-      onBackNavigationAction()
-    },
-  ) {
-    Icon(
-      modifier = Modifier.size(DpSize(width = 20.dp, height = 20.dp)),
-      painter = painterResource(
-        if (isFailure) R.drawable.ic_rounded_close else R.drawable.ic_rounded_refresh,
-      ),
-      contentDescription = null,
-    )
   }
 }

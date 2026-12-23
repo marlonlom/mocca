@@ -23,14 +23,12 @@ internal class SuccessCalculatorOutputUiTest {
       setContent {
         val scrollState = rememberScrollState()
         SuccessCalculatorOutput(
-          scrollState = scrollState,
           calculationResult = CalculationResult(
             total = 9_700.0,
             fixedFee = 4_700.0,
             variableFee = 0.0,
           ),
-          onBackNavigationAction = {},
-        )
+        ) {}
       }
 
       onNodeWithText("Transferring fee").assertIsDisplayed()
