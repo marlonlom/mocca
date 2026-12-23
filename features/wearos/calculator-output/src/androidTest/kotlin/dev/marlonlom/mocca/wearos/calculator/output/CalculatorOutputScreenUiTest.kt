@@ -7,6 +7,7 @@ package dev.marlonlom.mocca.wearos.calculator.output
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.wear.compose.foundation.lazy.rememberScalingLazyListState
 import org.junit.Rule
 import org.junit.Test
 
@@ -22,6 +23,7 @@ internal class CalculatorOutputScreenUiTest {
         CalculatorOutputScreen(
           amountText = Double.NaN.toString(),
           onBackNavigationAction = {},
+          listState = rememberScalingLazyListState(),
         )
       }
 
@@ -36,6 +38,7 @@ internal class CalculatorOutputScreenUiTest {
         CalculatorOutputScreen(
           amountText = "9999999",
           onBackNavigationAction = {},
+          listState = rememberScalingLazyListState(),
         )
       }
 
@@ -50,6 +53,7 @@ internal class CalculatorOutputScreenUiTest {
         CalculatorOutputScreen(
           amountText = "1234",
           onBackNavigationAction = {},
+          listState = rememberScalingLazyListState(),
         )
       }
 
@@ -64,6 +68,7 @@ internal class CalculatorOutputScreenUiTest {
         CalculatorOutputScreen(
           amountText = "-22",
           onBackNavigationAction = {},
+          listState = rememberScalingLazyListState(),
         )
       }
 
@@ -78,6 +83,7 @@ internal class CalculatorOutputScreenUiTest {
         CalculatorOutputScreen(
           amountText = 5000.0.toString(),
           onBackNavigationAction = {},
+          listState = rememberScalingLazyListState(),
         )
       }
 
