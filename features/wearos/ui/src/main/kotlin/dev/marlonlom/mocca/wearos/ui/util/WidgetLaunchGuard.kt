@@ -35,7 +35,8 @@ object WidgetLaunchGuard {
    */
   fun shouldConsume(intent: Intent?, tokenKey: String = "EXTRA_WIDGET_TOKEN"): Boolean {
     if (intent == null) return false
-    if ((intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0) {
+    val launchedFromHistory = intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY
+    if (launchedFromHistory != 0) {
       return false
     }
     val token = intent.getStringExtra(tokenKey) ?: return true
