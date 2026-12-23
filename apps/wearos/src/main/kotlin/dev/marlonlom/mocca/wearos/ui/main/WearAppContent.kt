@@ -6,6 +6,7 @@ package dev.marlonlom.mocca.wearos.ui.main
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.style.TextAlign
@@ -23,6 +24,8 @@ import dev.marlonlom.mocca.wearos.calculator.input.CalculatorInputScreen
 import dev.marlonlom.mocca.wearos.calculator.output.CalculatorOutputScreen
 import dev.marlonlom.mocca.wearos.onboarding.OnboardingScreen
 import dev.marlonlom.mocca.wearos.ui.navigation.NavigationHost
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
 
 /**
  * Root composable for Wear OS app content.
@@ -38,6 +41,7 @@ fun WearAppContent(
   wearAppState: () -> WearAppState,
   isRound: Boolean = LocalConfiguration.current.isScreenRound,
   scalingLazyListState: ScalingLazyListState = rememberScalingLazyListState(),
+  coroutineScope: CoroutineScope = rememberCoroutineScope(),
 ) = AppScaffold(
   timeText = {
     if (!scalingLazyListState.isScrollInProgress) {
@@ -77,14 +81,25 @@ fun WearAppContent(
       },
       calculatorOutput = { amountText, onBackNavigationAction ->
         CalculatorOutputScreen(
+          listState = scalingLazyListState,
           amountText = amountText,
-          onBackNavigationAction = onBackNavigationAction,
+          onBackNavigationAction = {
+            coroutineScope.launch {
+              scalingLazyListState.animateScrollToItem(0)
+            }
+            onBackNavigationAction()
+          },
         )
       },
       viewFees = { onBackNavigationAction ->
         CalculatorFeesListScreen(
           listState = scalingLazyListState,
-          onBackNavigationAction = onBackNavigationAction,
+          onBackNavigationAction = {
+            coroutineScope.launch {
+              scalingLazyListState.animateScrollToItem(0)
+            }
+            onBackNavigationAction()
+          },
         )
       },
     )

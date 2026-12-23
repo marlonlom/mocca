@@ -9,10 +9,8 @@ import android.os.Bundle
 import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import dev.marlonlom.mocca.wearos.ui.theme.MoccaWearosTheme
@@ -25,36 +23,41 @@ import dev.marlonlom.mocca.wearos.ui.theme.MoccaWearosTheme
 class SmartwatchActivity : ComponentActivity() {
 
   /** Current intent holding state or action information. */
-  private var currentIntent by mutableStateOf<Intent?>(null)
+  private var wearAppState by mutableStateOf<WearAppState>(WearAppState.Unknown)
 
   override fun onCreate(savedInstanceState: Bundle?) {
     installSplashScreen()
     super.onCreate(savedInstanceState)
-    currentIntent = intent
+    if (savedInstanceState == null) {
+      handleIntent(intent)
+    }
     setupContent()
   }
 
   override fun onNewIntent(intent: Intent) {
     super.onNewIntent(intent)
     setIntent(intent)
-    currentIntent = intent
-    setupContent()
+    handleIntent(intent)
+  }
+
+  /**
+   * Resolves [WearAppState] from [sourceIntent], logs the result, updates [wearAppState], and
+   * replaces the activity's stored intent with a plain `ACTION_MAIN` intent.
+   *
+   * @param sourceIntent Incoming intent to evaluate, or `null` if unavailable.
+   */
+  private fun handleIntent(sourceIntent: Intent?) {
+    val state = WearAppState.fromIntent(sourceIntent)
+    Log.d("SmartwatchActivity", "[handleIntent] state=$state")
+    wearAppState = state
+    intent = Intent(Intent.ACTION_MAIN)
   }
 
   /** Sets up the Compose content and evaluates the application state from the current intent. */
   private fun setupContent() {
     setContent {
       MoccaWearosTheme {
-        val wearAppState = remember(currentIntent) {
-          derivedStateOf {
-            val state = WearAppState.fromIntent(intent = currentIntent)
-            Log.d("SmartwatchActivity", "state=$state")
-            currentIntent?.removeExtra(WearAppState.EXTRA_CALCULATING_AMOUNT)
-            currentIntent?.removeExtra(WearAppState.EXTRA_WIDGET_ACTION)
-            state
-          }
-        }
-        WearAppContent(wearAppState = { wearAppState.value })
+        WearAppContent(wearAppState = { wearAppState })
       }
     }
   }

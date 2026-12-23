@@ -5,6 +5,7 @@
 package dev.marlonlom.mocca.wearos.ui.main
 
 import android.content.Intent
+import dev.marlonlom.mocca.wearos.ui.util.WidgetLaunchGuard
 
 /**
  * Represents the possible UI states of the Wear application.
@@ -68,18 +69,25 @@ sealed interface WearAppState {
      */
     fun fromIntent(intent: Intent?): WearAppState {
       if (intent == null) return Unknown
-      if (intent.hasExtra(EXTRA_CALCULATING_AMOUNT)) {
-        return CalculationInput(
-          calculatingAmount = intent.getStringExtra(EXTRA_CALCULATING_AMOUNT),
-        )
+
+      if (!WidgetLaunchGuard.shouldConsume(intent)) return Unknown
+
+      val amount = intent.getStringExtra(EXTRA_CALCULATING_AMOUNT)
+      if (amount != null) {
+        intent.removeExtra(EXTRA_CALCULATING_AMOUNT)
+        return CalculationInput(calculatingAmount = amount)
       }
-      if (intent.hasExtra(EXTRA_WIDGET_ACTION)) {
-        return when (intent.getStringExtra(EXTRA_WIDGET_ACTION)) {
+
+      val action = intent.getStringExtra(EXTRA_WIDGET_ACTION)
+      if (action != null) {
+        intent.removeExtra(EXTRA_WIDGET_ACTION)
+        return when (action) {
           ACTION_INPUT_CALCULATION -> CalculationDisplay
           ACTION_SHOW_FEES -> FeesDisplay
           else -> Unknown
         }
       }
+
       return Unknown
     }
   }
